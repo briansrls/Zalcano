@@ -266,7 +266,7 @@ public class ZalcanoPlugin extends Plugin
 	private void calculateToolSeedTableChances()
 	{
 		int cap = 1000;
-		float points =  miningDamageDealt + (shieldDamageDealt * 2);
+		float points =  min(miningDamageDealt, 400) + 2 * (min(shieldDamageDealt, 300));
 		if (points > cap) points = cap;
 		float contribution = points / 2800;
 		chanceOfToolSeedTable = contribution / 200;
